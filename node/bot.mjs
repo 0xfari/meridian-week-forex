@@ -230,14 +230,17 @@ async function tick() {
   const equity = Number(acct.data.equity ?? fxDomain?.domain_equity ?? acct.data.cash ?? 0);
   if (!(equity > 0)) throw new Error("equity unavailable");
 
-  // Listed instruments by pair, MASSIVE_FX preferred over KRAKEN. A pair
-  // that left the list or turned close-only gets target zero below.
+  // Listed instruments by pair, KRAKEN preferred over MASSIVE_FX: live
+  // on 2026-12-28 MASSIVE_FX refused every order with triangular_arb
+  // (stale cross quotes), while KRAKEN carries five of the six pairs.
+  // USD-JPY is MASSIVE_FX-only and retries each tick. A pair that left
+  // the list or turned close-only gets target zero below.
   const listed = new Map();
   for (const inst of instRes.data?.items || []) {
     const pair = String(inst.symbol).split(".")[0];
     if (!PAIRS.includes(pair)) continue;
     const prev = listed.get(pair);
-    if (!prev || String(inst.symbol).endsWith(".MASSIVE_FX")) listed.set(pair, inst);
+    if (!prev || String(inst.symbol).endsWith(".KRAKEN")) listed.set(pair, inst);
   }
   const positions = new Map();
   for (const p of posRes.data?.items || []) {
