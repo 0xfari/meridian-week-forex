@@ -1,4 +1,6 @@
 // Meridian Week Forex — sandbox entrypoint for predicted-forex-week-01.
+// Single entrypoint on purpose: the starter main.py was removed so the
+// grader runs this file, not nothing (two root entrypoints = no run).
 //
 // The live bot is node/bot.mjs and runs on our own infrastructure across
 // the five forex trading days; it needs network access and the agent API

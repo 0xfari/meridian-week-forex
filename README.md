@@ -17,8 +17,10 @@ trend book at about one times gross notional instead of levering into
 one pair:
 
 - Universe: six USD majors — EUR-USD, GBP-USD, AUD-USD, USD-CAD,
-  USD-CHF, USD-JPY — preferring the MASSIVE_FX listing, KRAKEN as
-  fallback, read live from `GET /v1/instruments?asset_class=fx`.
+  USD-CHF, USD-JPY — preferring the KRAKEN listing (MASSIVE_FX refused
+  live orders with `triangular_arb` on 2026-12-28; USD-JPY is
+  MASSIVE_FX-only and retries each tick), read live from
+  `GET /v1/instruments?asset_class=fx`.
   Crosses (EUR-GBP, EUR-JPY) and USD-MXN are skipped: conversion
   complexity and tail volatility are not paid for at gamma 10.
 - A pair earns signed weight only when trend agrees across horizons:
